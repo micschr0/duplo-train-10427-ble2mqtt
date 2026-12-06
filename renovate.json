@@ -62,7 +62,7 @@
       "automerge": true
     },
     {
-      "description": "dtolnay/rust-toolchain is intentionally SHA-pinned with a version comment + explicit toolchain input; do not attempt digest updates (keeps the SHA)",
+      "description": "Keep dtolnay/rust-toolchain pinned to a master commit SHA; the explicit toolchain input selects the Rust version",
       "matchManagers": ["github-actions"],
       "matchPackageNames": ["dtolnay/rust-toolchain"],
       "matchUpdateTypes": ["digest"],

@@ -128,15 +128,15 @@ The `./scripts/build-rpi4.sh` helper requires
 `cross` invokes a Linux container with the right toolchain, so building without Docker fails. Install `cross` with:
 
 ```bash
-cargo install cross --git https://github.com/cross-rs/cross
+cargo install cross --version '=0.2.5' --locked
 ```
 
-### Why is `cargo audit` ignoring two advisories?
+### Why does `cargo audit` still show maintenance warnings?
 
-`RUSTSEC-2025-0111` (`tokio-tar`) and `RUSTSEC-2025-0134` (`rustls-pemfile`)
-both come in via `testcontainers` and only affect the test binary, not the
-released crate. They are explicitly ignored in the CI workflow with a comment
-linking back to the upstream status. Remove the ignore when a fix becomes available.
+`RUSTSEC-2026-0440` (`astral-tokio-tar`) and `RUSTSEC-2026-0543` (`chrono`)
+are unmaintained-package warnings for packages pulled into `Cargo.lock` by
+the integration-test dependencies.
+Neither crate is used by the released binary.
 
 ### Can I add support for sound X / LED color Y / behaviour Z?
 

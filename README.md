@@ -128,7 +128,7 @@ Cross-compilation for Raspberry Pi 4:
 cargo fmt --check
 cargo clippy -- -D warnings
 cargo test --bin duplo-train-controller   # unit tests, no Docker needed
-cargo test                                # full suite, requires Docker
+cargo test -- --include-ignored           # full suite, requires Docker
 ```
 
 The full suite spins up a real Mosquitto broker via `testcontainers`. CI runs

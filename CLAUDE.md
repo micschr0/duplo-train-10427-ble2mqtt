@@ -6,7 +6,7 @@ BLE-to-MQTT bridge for LEGO DUPLO 10427 trains. Runs on Raspberry Pi 4, integrat
 
 ```bash
 cargo build                   # compile
-cargo test                    # unit + integration tests (Docker required for integration tests)
+cargo test -- --include-ignored # unit + integration tests (Docker required)
 cargo fmt                     # format
 cargo clippy                  # lint
 cargo run                     # run (needs MQTT broker + BLE adapter)
@@ -52,10 +52,10 @@ Motor speeds are validated at startup — invalid ranges cause a fatal error.
   sudo setcap cap_net_raw,cap_net_admin+eip ./target/release/duplo-train-controller
   ```
 - **Integration tests need Docker:** `tests/mqtt_integration.rs` spins up a real Mosquitto broker via testcontainers — Docker must be running or those tests fail.
-- **Run unit tests without Docker:** `cargo test --bins` skips the Mosquitto-dependent integration suite (133 unit tests in `src/`).
-- **Cross-compile needs `cross`:** `./scripts/build-rpi4.sh` uses cross-rs; install with `cargo install cross --git https://github.com/cross-rs/cross`.
+- **Run unit tests without Docker:** `cargo test --bins` skips the Mosquitto-dependent integration suite.
+- **Cross-compile needs `cross`:** `./scripts/build-rpi4.sh` uses cross-rs; install with `cargo install cross --version '=0.2.5' --locked`.
 - **MSRV is Rust 1.88 (edition 2024):** the crate uses let-chains, stable since 1.88. Don't lower the edition or `rust-version` — CI enforces it via a dedicated MSRV job.
-- **Toolchain pinned:** `rust-toolchain.toml` pins stable **1.96.0** for local + CI; the MSRV floor stays 1.88 (CI checks it with `cargo +1.88 check`).
+- **Toolchain pinned:** `rust-toolchain.toml` pins stable **1.100.1** for local + CI; the MSRV floor stays 1.88 (CI checks it with `cargo +1.88 check --locked --all-targets`).
 
 ## Workflow & Release
 
