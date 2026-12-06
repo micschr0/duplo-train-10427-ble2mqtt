@@ -11,8 +11,9 @@ use std::time::Duration;
 
 use rstest::rstest;
 use rumqttc::{AsyncClient, Event, MqttOptions, Packet, QoS};
-use testcontainers::ContainerAsync;
+use testcontainers::core::WaitFor;
 use testcontainers::runners::AsyncRunner;
+use testcontainers::{ContainerAsync, ImageExt};
 use testcontainers_modules::mosquitto::Mosquitto;
 use tokio::time::timeout;
 
@@ -25,6 +26,10 @@ struct MqttTestContext {
 impl MqttTestContext {
     async fn new() -> Self {
         let container = Mosquitto::default()
+            .with_tag("2.1.4-alpine@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4")
+            .with_ready_conditions(vec![WaitFor::message_on_stderr(
+                "mosquitto version 2.1.4 running",
+            )])
             .start()
             .await
             .expect("Failed to start Mosquitto container - is Docker running?");

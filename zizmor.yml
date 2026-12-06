@@ -6,8 +6,8 @@ rules:
   # ---------- ci.yml + release.yml ----------
   #
   # dtolnay/rust-toolchain is pinned to a commit SHA.
-  # The `# 1.96.0` / `# 1.88` comments on the `uses:` lines are
-  # for humans only; the action does not actually resolve a branch ref.
+  # The action comes from the `master` branch; the compiler version
+  # is set separately via the explicit `toolchain` input.
   stale-action-refs:
     ignore:
       - ci.yml

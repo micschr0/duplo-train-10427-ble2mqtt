@@ -6,7 +6,7 @@
 
 ```bash
 # Install cross-rs
-cargo install cross --git https://github.com/cross-rs/cross
+cargo install cross --version '=0.2.5' --locked
 
 # Docker must be running
 docker info

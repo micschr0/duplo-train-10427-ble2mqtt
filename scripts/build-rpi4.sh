@@ -3,7 +3,7 @@
 # Cross-compile for Raspberry Pi 4 (aarch64) using cross-rs
 #
 # Prerequisites:
-#   cargo install cross --git https://github.com/cross-rs/cross
+#   cargo install cross --version '=0.2.5' --locked
 #   Docker must be running
 #
 # Usage:
@@ -21,7 +21,7 @@ cd "$PROJECT_ROOT"
 # Check if cross is installed
 if ! command -v cross &> /dev/null; then
     echo "Error: 'cross' is not installed."
-    echo "Install with: cargo install cross --git https://github.com/cross-rs/cross"
+    echo "Install with: cargo install cross --version '=0.2.5' --locked"
     exit 1
 fi
 
