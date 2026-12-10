@@ -36,7 +36,7 @@ jobs:
       - name: Cross-compile (aarch64, release)
         env:
           GIT_DESCRIBE: ${{ env.TAG }}
-        run: cross build --release --target aarch64-unknown-linux-gnu
+        run: cross build --release --locked --target aarch64-unknown-linux-gnu
       - name: Package tarball + checksum
         run: |
           set -euo pipefail

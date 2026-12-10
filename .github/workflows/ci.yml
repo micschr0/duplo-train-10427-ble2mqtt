@@ -21,11 +21,11 @@ jobs:
           toolchain: "1.100.1"
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Build
-        run: cargo build
+        run: cargo build --locked
       - name: Build (release)
-        run: cargo build --release
+        run: cargo build --release --locked
       - name: Unit tests
-        run: cargo test --bin duplo-train-controller
+        run: cargo test --locked --bin duplo-train-controller
 
   lint:
     name: Lint
@@ -40,7 +40,7 @@ jobs:
           components: clippy, rustfmt
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo fmt --check
-      - run: cargo clippy -- -D warnings
+      - run: cargo clippy --locked -- -D warnings
 
   audit:
     name: Audit

@@ -43,11 +43,11 @@ BUILD_MODE="${1:-release}"
 
 if [[ "$BUILD_MODE" == "debug" ]]; then
     echo "Building DEBUG for $TARGET..."
-    cross build --target "$TARGET"
+    cross build --locked --target "$TARGET"
     BINARY="target/$TARGET/debug/duplo-train-controller"
 else
     echo "Building RELEASE for $TARGET..."
-    cross build --release --target "$TARGET"
+    cross build --release --locked --target "$TARGET"
     BINARY="target/$TARGET/release/duplo-train-controller"
 fi
 
