@@ -48,6 +48,10 @@ jobs:
           # Renovate logs "integration-unauthorized", creates nothing, step
           # still reports success.
           permission-issues: write
+          # Needed for branch statuses ("renovate/artifacts", stability days).
+          # Without it one failed artifact update aborts the whole run with
+          # "Caught error setting branch status - aborting".
+          permission-statuses: write
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
