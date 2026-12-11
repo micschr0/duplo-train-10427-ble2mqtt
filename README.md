@@ -106,7 +106,7 @@ target the older hubs.
 
 ## Requirements
 
-- Rust 1.88+
+- Rust 1.89+
 - Bluetooth LE adapter
 - MQTT broker (e.g., Mosquitto)
 - Home Assistant (for bridging events to commands)
