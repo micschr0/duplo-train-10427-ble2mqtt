@@ -4,6 +4,7 @@
   "labels": ["dependencies"],
   "timezone": "Europe/Berlin",
   "gitAuthor": "micschr0 <61987798+micschr0@users.noreply.github.com>",
+  "platformCommit": "disabled",
   "cargo": {
     "rangeStrategy": "update-lockfile"
   },
