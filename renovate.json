@@ -69,6 +69,13 @@
       "enabled": false
     },
     {
+      "description": "Keep the MSRV check at Cargo.toml's rust-version; stable Rust moves via rust-toolchain.toml, so never bump the 1.88 gate",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["rust"],
+      "matchCurrentVersion": "/^1\\.88/",
+      "enabled": false
+    },
+    {
       "description": "Major updates require manual review",
       "matchUpdateTypes": ["major"],
       "automerge": false

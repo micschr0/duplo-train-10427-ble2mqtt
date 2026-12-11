@@ -54,7 +54,7 @@ Motor speeds are validated at startup — invalid ranges cause a fatal error.
 - **Integration tests need Docker:** `tests/mqtt_integration.rs` spins up a real Mosquitto broker via testcontainers — Docker must be running or those tests fail.
 - **Run unit tests without Docker:** `cargo test --bins` skips the Mosquitto-dependent integration suite.
 - **Cross-compile needs `cross`:** `./scripts/build-rpi4.sh` uses cross-rs; install with `cargo install cross --version '=0.2.5' --locked`.
-- **MSRV is Rust 1.88 (edition 2024):** the crate uses let-chains, stable since 1.88. Don't lower the edition or `rust-version` — CI enforces it via a dedicated MSRV job.
+- **MSRV is Rust 1.88 (edition 2024):** the crate uses let-chains, stable since 1.88. Don't lower the edition or `rust-version` — CI enforces it via a dedicated MSRV job. That job is excluded from Renovate updates (`renovate.json`); raise the floor, the check and that rule together.
 - **Toolchain pinned:** `rust-toolchain.toml` pins stable **1.100.1** for local + CI; the MSRV floor stays 1.88 (CI checks it with `cargo +1.88 check --locked --all-targets`).
 
 ## Workflow & Release
