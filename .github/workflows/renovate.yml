@@ -53,10 +53,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5  # v48.0.1
+      - uses: renovatebot/github-action@0f8f1d776438c9c3eac685549bef128e74fc332d  # v48.0.2
         with:
           configurationFile: renovate.json
-          renovate-image: ghcr.io/renovatebot/renovate:45.15.6@sha256:6841a6aee9f1ea1a4e63c5464dba9777160dc6e7d1084d3dab65057a4ac593e7
+          renovate-image: ghcr.io/renovatebot/renovate:45.28.0@sha256:f9bd9ff55aac9a0ed7806bea29a6dc4e70879df74132cc8cd10767c8207e43db
           token: ${{ steps.app-token.outputs.token }}
         env:
           RENOVATE_REPOSITORIES: ${{ github.repository }}
