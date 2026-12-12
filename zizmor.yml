@@ -13,6 +13,15 @@ rules:
       - ci.yml
       - release.yml
 
+  # Same pin: the comment names the `master` branch, which has moved past the
+  # pinned commit on purpose (the Rust version comes from `toolchain:`, and
+  # renovate.json disables digest updates for this action). A moved branch is
+  # not a lying version comment here.
+  ref-version-mismatch:
+    ignore:
+      - ci.yml
+      - release.yml
+
   # dtolnay/rust-toolchain installs rustup components (clippy, rustfmt)
   # that taiki-e/install-action does not provide. The two actions serve
   # different purposes and are not redundant.
@@ -20,9 +29,3 @@ rules:
     ignore:
       - ci.yml
       - release.yml
-
-  # ---------- container image suppressions ----------
-  template-injection:
-    ignore: []
-  unpinned-images:
-    ignore: []
