@@ -28,8 +28,8 @@ uuid = "1"
 
 [dev-dependencies]
 rstest = "0.29.1"
-testcontainers = "0.27"
-testcontainers-modules = { version = "0.15", features = ["mosquitto"] }
+testcontainers = "0.29"
+testcontainers-modules = { version = "0.16", features = ["mosquitto"] }
 
 [profile.release]
 lto = true
